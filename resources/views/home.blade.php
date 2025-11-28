@@ -1,4 +1,4 @@
-@extends('adminlte::page')
+@extends('layouts.app')
 
 @section('title', 'Dashboard')
 
@@ -23,63 +23,68 @@
         <div class="col-md-3">
             <div class="small-box bg-info">
                 <div class="inner">
-                    <h3>150</h3>
+                    <h4>Rp {{ number_format($pemasukan ?? 0, 0, ',', '.') }}</h4>
                     <p>Pemasukan</p>
                 </div>
                 <div class="icon">
                     <i class="fas fa-shopping-cart"></i>
                 </div>
-                <a href="{{ route('kategori.index') }}" class="small-box-footer">
+                <a href="{{ route('transaksi.index') }}" class="small-box-footer">
                     More info <i class="fas fa-arrow-circle-right"></i>
                 </a>
             </div>
         </div>
 
         <div class="col-md-3">
-            <div class="small-box bg-info">
+            <div class="small-box bg-danger">
                 <div class="inner">
-                    <h3>150</h3>
+                    <h4>Rp {{ number_format($pengeluaran ?? 0, 0, ',', '.') }}</h4>
                     <p>Pengeluaran</p>
                 </div>
                 <div class="icon">
                     <i class="fas fa-shopping-cart"></i>
                 </div>
-                <a href="{{ route('kategori.index') }}" class="small-box-footer">
+                <a href="{{ route('transaksi.index') }}" class="small-box-footer">
                     More info <i class="fas fa-arrow-circle-right"></i>
                 </a>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="small-box bg-info">
+            <div class="small-box bg-warning">
                 <div class="inner">
-                    <h3>150</h3>
-                    <p>Pengeluaran Terbanyak</p>
+                    @if ($pengeluaranTerbanyakKategori)
+                        <h4>Rp {{ number_format($pengeluaranTerbanyakKategori->total_pengeluaran, 0, ',', '.') }}</h4>
+                        <p>Pengeluaran Terbanyak: <br><b>{{ $pengeluaranTerbanyakKategori->nama_kategori }}</b></p>
+                    @else
+                        <h4>Rp 0</h4>
+                        <p>Pengeluaran Terbanyak</p>
+                    @endif
                 </div>
                 <div class="icon">
                     <i class="fas fa-shopping-cart"></i>
                 </div>
-                <a href="{{ route('kategori.index') }}" class="small-box-footer">
+                <a href="{{ route('transaksi.index') }}" class="small-box-footer">
                     More info <i class="fas fa-arrow-circle-right"></i>
                 </a>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="small-box bg-info">
+            <div class="small-box bg-primary">
                 <div class="inner">
-                    <h3>150</h3>
+                    <h4>Rp {{ number_format($sisaSaldo ?? 0, 0, ',', '.') }}</h4>
                     <p>Sisa Saldo</p>
                 </div>
                 <div class="icon">
                     <i class="fas fa-shopping-cart"></i>
                 </div>
-                <a href="{{ route('kategori.index') }}" class="small-box-footer">
+                <a href="{{ route('transaksi.index') }}" class="small-box-footer">
                     More info <i class="fas fa-arrow-circle-right"></i>
                 </a>
             </div>
         </div>
     </div>
     
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-6">
             <div class="card">
                 <div class="card-body">
@@ -87,7 +92,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
     
 @stop

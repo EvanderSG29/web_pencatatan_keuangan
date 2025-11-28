@@ -327,55 +327,29 @@ return [
         //     'label' => 4,
         //     'label_color' => 'success',
         // ],
-        ['header' => 'account_settings'],
+        [
+            'text' => 'Tambah Data',
+            'url' => '#',
+            'icon' => 'fas fa-fw fa-plus',
+            'classes' => 'nav-link bg-primary',
+        ],
+        ['header' => 'Menu Utama'],
         [
             'text' => 'Beranda',
             'url' => 'home',
             'icon' => 'fas fa-fw fa-user',
+            ''=> '',
         ],
         [
             'text' => 'Kategori',
             'url' => 'kategori',
             'icon' => 'fas fa-fw fa-list',
         ],
-        // [
-        //     'text' => 'multilevel',
-        //     'icon' => 'fas fa-fw fa-share',
-        //     'submenu' => [
-        //         [
-        //             'text' => 'level_one',
-        //             'url' => '#',
-        //         ],
-        //         [
-        //             'text' => 'level_one',
-        //             'url' => '#',
-        //             'submenu' => [
-        //                 [
-        //                     'text' => 'level_two',
-        //                     'url' => '#',
-        //                 ],
-        //                 [
-        //                     'text' => 'level_two',
-        //                     'url' => '#',
-        //                     'submenu' => [
-        //                         [
-        //                             'text' => 'level_three',
-        //                             'url' => '#',
-        //                         ],
-        //                         [
-        //                             'text' => 'level_three',
-        //                             'url' => '#',
-        //                         ],
-        //                     ],
-        //                 ],
-        //             ],
-        //         ],
-        //         [
-        //             'text' => 'level_one',
-        //             'url' => '#',
-        //         ],
-        //     ],
-        // ],
+        [
+            'text' => 'Riwayat Transaksi',
+            'url' => 'transaksi',
+            'icon' => 'fas fa-fw fa-list',
+        ],
         // ['header' => 'labels'],
         // [
         //     'text' => 'important',

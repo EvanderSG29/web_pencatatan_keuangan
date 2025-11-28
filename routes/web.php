@@ -9,4 +9,9 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('/kategori', [App\Http\Controllers\KategorieController::class, 'index'])->name('kategori.index');
+
+// Resource routes for kategori
+Route::resource('kategori', App\Http\Controllers\KategoriController::class);
+
+// Resource routes for transaksi
+Route::resource('transaksi', App\Http\Controllers\TransaksiController::class);
